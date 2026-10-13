@@ -1,3 +1,3 @@
 # [Tytuł projektu]
-Autor: [Imię Nazwisko]
+Autor: Jan Macugowski
 Laboratorium informatyki 2026/27
