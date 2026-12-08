@@ -1,0 +1,2 @@
+C:\Users\jasiu\Desktop\PROJEKT_INF_II\mingw64\bin\g++.exe -c *.cpp -I"C:\Users\jasiu\Desktop\PROJEKT_INF_II\SFML-3.1.0\include"
+C:\Users\jasiu\Desktop\PROJEKT_INF_II\mingw64\bin\g++.exe *.o -o sfml-app -L"C:\Users\jasiu\Desktop\PROJEKT_INF_II\SFML-3.1.0\lib" -lsfml-graphics -lsfml-window -lsfml-system
