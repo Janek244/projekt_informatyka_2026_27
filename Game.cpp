@@ -43,7 +43,7 @@ void Game::update(float dt) {
 void Game::render() {
     window.clear(kolorTla);
 
-    cart.draw(window);
+    window.draw(cart);
     
     window.display();
 

@@ -2,7 +2,7 @@
 
 #include <SFML/Graphics.hpp>
 
-class Cart {
+class Cart : public sf::Drawable {
     private:
         float acceleration = 0.f;
         sf::Vector2f pivot;
@@ -15,6 +15,7 @@ class Cart {
         Cart(sf::Vector2f startPosition, sf::Vector2f size);
         void handleInput();
         void update(float dt, float szerokoscOkna);
-        void draw(sf::RenderWindow& window) const;
+        void draw(sf::RenderTarget& target, sf::RenderStates states) const;
         float getAcceleration() const { return acceleration; };
+        sf::Vector2f getPivot() const { return pivot; }
 };

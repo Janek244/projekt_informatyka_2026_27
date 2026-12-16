@@ -34,6 +34,6 @@ void Cart::update(float dt, float szerokoscOkna) {
     }
 }
 
-void Cart::draw(sf::RenderWindow& window) const {
-    window.draw(shape);
+void Cart::draw(sf::RenderTarget& target, sf::RenderStates states) const {
+    target.draw(shape, states);
 }
