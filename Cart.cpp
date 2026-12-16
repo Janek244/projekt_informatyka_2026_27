@@ -32,6 +32,7 @@ void Cart::update(float dt, float szerokoscOkna) {
         shape.setPosition({shape.getSize().x / 2, shape.getPosition().y});
         speed.x = 0.f;
     }
+    pivot = {shape.getPosition().x, shape.getPosition().y};
 }
 
 void Cart::draw(sf::RenderTarget& target, sf::RenderStates states) const {

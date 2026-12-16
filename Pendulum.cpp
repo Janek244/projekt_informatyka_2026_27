@@ -1,0 +1,28 @@
+#include <cmath>
+
+#include "Pendulum.hpp"
+
+Pendulum::Pendulum(float length, sf::Vector2f startPosition) :
+    p_length(length),
+    ramieWahadla({p_width, p_length}),
+    kulaKoncaWahadla(r_circle) 
+{
+    ramieWahadla.setOrigin({p_width / 2.f, p_length});
+    ramieWahadla.setFillColor(pendulumColor);
+    ramieWahadla.setPosition(startPosition);
+
+    kulaKoncaWahadla.setFillColor(pendulumColor);
+    kulaKoncaWahadla.setOrigin({r_circle, r_circle});
+    kulaKoncaWahadla.setPosition({startPosition.x + length * std::sin(theta), startPosition.y - length * std::cos(theta)});
+}
+
+void Pendulum::update(float dt, sf::Vector2f cartPivot, float szerokoscOkna) {
+    ramieWahadla.setPosition(cartPivot);
+    ramieWahadla.setRotation(sf::radians(theta));
+    kulaKoncaWahadla.setPosition({cartPivot.x + p_length * std::sin(theta), cartPivot.y - p_length * std::cos(theta)});
+}
+
+void Pendulum::draw(sf::RenderTarget& target, sf::RenderStates states) const {
+    target.draw(kulaKoncaWahadla);
+    target.draw(ramieWahadla);
+}

@@ -1,8 +1,9 @@
 #include "Game.h"
 
-Game::Game() 
-    : window(sf::VideoMode({SZEROKOSC, WYSOKOSC}), TITLE),
-    cart({SZEROKOSC / 2.f, WYSOKOSC - 100.f}, {100, 50}) {
+Game::Game() :
+    window(sf::VideoMode({SZEROKOSC, WYSOKOSC}), TITLE),
+    cart({startPosition}, {100, 50}),
+    pendulum(200.f, startPosition) {
     window.setFramerateLimit(FPS);
 } 
 
@@ -38,12 +39,14 @@ void Game::processEvents() {
 void Game::update(float dt) {
     cart.handleInput();
     cart.update(dt, SZEROKOSC);
+    pendulum.update(dt, cart.getPivot(), SZEROKOSC);
 }
 
 void Game::render() {
     window.clear(kolorTla);
 
     window.draw(cart);
+    window.draw(pendulum);
     
     window.display();
 
