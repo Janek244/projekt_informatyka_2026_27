@@ -11,7 +11,7 @@ class Cart : public sf::Drawable {
 
         static constexpr float MAX_ACC = 1500.f;
         static constexpr float FRICTION = 3.f;
-        void draw(sf::RenderTarget& target, sf::RenderStates states) const;
+        void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     public:
         Cart(sf::Vector2f startPosition, sf::Vector2f size);
         void handleInput();

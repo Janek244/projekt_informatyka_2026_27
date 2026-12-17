@@ -39,7 +39,7 @@ void Game::processEvents() {
 void Game::update(float dt) {
     cart.handleInput();
     cart.update(dt, SZEROKOSC);
-    pendulum.update(dt, cart.getPivot(), SZEROKOSC);
+    pendulum.update(dt, cart.getPivot());
 }
 
 void Game::render() {
