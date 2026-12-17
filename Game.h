@@ -8,8 +8,9 @@ class Game {
         void processEvents();
         void update(float dt);
         void render();
+        void restart();
 
-        static constexpr unsigned int SZEROKOSC = 800;
+        static constexpr unsigned int SZEROKOSC = 1600;
         static constexpr unsigned int WYSOKOSC = 800;
         static constexpr unsigned int FPS = 60;
 

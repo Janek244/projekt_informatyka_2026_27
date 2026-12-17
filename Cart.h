@@ -8,6 +8,7 @@ class Cart : public sf::Drawable {
         sf::Vector2f pivot;
         sf::RectangleShape shape;
         sf::Vector2f speed;
+        sf::Vector2f startPosition;
 
         static constexpr float MAX_ACC = 1500.f;
         static constexpr float FRICTION = 3.f;
@@ -18,4 +19,5 @@ class Cart : public sf::Drawable {
         void update(float dt, float szerokoscOkna);
         float getAcceleration() const { return acceleration; };
         sf::Vector2f getPivot() const { return pivot; }
+        void restart();
 };

@@ -16,11 +16,11 @@ Pendulum::Pendulum(float length, sf::Vector2f startPosition) :
     kulaKoncaWahadla.setPosition({startPosition.x + length * std::sin(theta), startPosition.y - length * std::cos(theta)});
 }
 
-void Pendulum::update(float dt, sf::Vector2f cartPivot) {
-    epsilon = g / p_length * std::sin(theta) - b * omega;
+void Pendulum::update(float dt, sf::Vector2f cartPivot, float cartAcceleration) {
+    epsilon = (g * std::sin(theta) - cartAcceleration * std::cos(theta)) / p_length  - b * omega;
     omega += epsilon * dt;
     theta += omega * dt;
-    
+
     ramieWahadla.setPosition(cartPivot);
     ramieWahadla.setRotation(sf::radians(theta));
     kulaKoncaWahadla.setPosition({cartPivot.x + p_length * std::sin(theta), cartPivot.y - p_length * std::cos(theta)});
@@ -29,4 +29,11 @@ void Pendulum::update(float dt, sf::Vector2f cartPivot) {
 void Pendulum::draw(sf::RenderTarget& target, sf::RenderStates states) const {
     target.draw(kulaKoncaWahadla);
     target.draw(ramieWahadla);
+}
+
+void Pendulum::restart() {
+    a = 0.f;
+    theta = 0;
+    omega = 0.f;
+    epsilon = 0.f;
 }

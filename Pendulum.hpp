@@ -5,7 +5,8 @@ class Pendulum : public sf::Drawable {
         float p_length; // dlugosc ramienia
         float p_width = 10.f; // szerokosc ramienia
         float r_circle = 20.f; // promien okregu na koncu ramienia
-        float theta = 0.5; // kat przechylu wahadla w rad
+        float a = 0.f; // przyspieszenie wozka
+        float theta = 3.141; // kat przechylu wahadla w rad
         float omega = 0.f; // predkosc katowa
         float epsilon = 0.f; // przyspieszenie katowe
         float g = 900.f; // grawitacja
@@ -19,6 +20,8 @@ class Pendulum : public sf::Drawable {
 
     public:
         Pendulum(float length, sf::Vector2f startPosition);
-        void update(float dt, sf::Vector2f cartPivot);
+        void update(float dt, sf::Vector2f cartPivot, float cartAcceleration);
         void setPosition();
+        float getAcceleration() const { return a; };
+        void restart();
 };

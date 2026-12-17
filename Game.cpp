@@ -25,12 +25,8 @@ void Game::processEvents() {
         }
         else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
             // jaki klawisz: keyPressed->code;
-            if (keyPressed->code == sf::Keyboard::Key::Space) {
-                if (kolorTla == sf::Color::Cyan) {
-                    kolorTla = sf::Color::Magenta;
-                } else {
-                    kolorTla = sf::Color::Cyan;
-                }
+            if (keyPressed->code == sf::Keyboard::Key::R) {
+                restart();
             }
         }
     }
@@ -39,7 +35,7 @@ void Game::processEvents() {
 void Game::update(float dt) {
     cart.handleInput();
     cart.update(dt, SZEROKOSC);
-    pendulum.update(dt, cart.getPivot());
+    pendulum.update(dt, cart.getPivot(), cart.getAcceleration());
 }
 
 void Game::render() {
@@ -49,5 +45,9 @@ void Game::render() {
     window.draw(pendulum);
     
     window.display();
+}
 
+void Game::restart() {
+    cart.restart();
+    pendulum.restart();
 }
