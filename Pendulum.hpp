@@ -9,8 +9,8 @@ class Pendulum : public sf::Drawable {
         float theta = 3.141; // kat przechylu wahadla w rad
         float omega = 0.f; // predkosc katowa
         float epsilon = 0.f; // przyspieszenie katowe
-        float g = 900.f; // grawitacja
-        float b = 0.1f; // wspolczynnik tlumienia
+        float g = 400.f; // grawitacja
+        float b = 0.7f; // wspolczynnik tlumienia
 
         sf::Color pendulumColor = sf::Color::Yellow;
         sf::RectangleShape ramieWahadla;

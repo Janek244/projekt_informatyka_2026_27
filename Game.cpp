@@ -3,7 +3,7 @@
 Game::Game() :
     window(sf::VideoMode({SZEROKOSC, WYSOKOSC}), TITLE),
     cart({startPosition}, {100, 50}),
-    pendulum(200.f, startPosition) {
+    pendulum(350.f, startPosition) {
     window.setFramerateLimit(FPS);
 } 
 

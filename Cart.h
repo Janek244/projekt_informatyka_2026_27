@@ -10,8 +10,10 @@ class Cart : public sf::Drawable {
         sf::Vector2f speed;
         sf::Vector2f startPosition;
 
-        static constexpr float MAX_ACC = 1500.f;
-        static constexpr float FRICTION = 3.f;
+        float MAX_ACC = 750.f;
+        float FRICTION = 1.5f;
+        float BRAKE_ACC = 2500.f;
+        float MAX_SPEED = 400.f;
         void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     public:
         Cart(sf::Vector2f startPosition, sf::Vector2f size);
