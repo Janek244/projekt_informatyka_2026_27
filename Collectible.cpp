@@ -1,12 +1,13 @@
 #include <cmath>
 #include "Collectible.hpp"
+#include "config.h"
 
-Collectible::Collectible(float radius, sf::Color color, float pendulumLength, int WIDTH, int HEIGHT) :
+Collectible::Collectible(float radius, float pendulumLength, int WIDTH, int HEIGHT) :
     circle(radius),
-    randX(50.f + radius, WIDTH - radius - 50.f)
+    randX(100.f + radius, WIDTH - radius - 100.f)
 {
     circle.setOrigin({radius, radius});
-    circle.setFillColor(color);
+    circle.setFillColor(KOLOR_PUNKTU);
     circle.setPosition({randX(gen), HEIGHT - 100.f - pendulumLength});
 }
 

@@ -1,5 +1,5 @@
 #include <cmath>
-
+#include "config.h"
 #include "Pendulum.hpp"
 
 Pendulum::Pendulum(float length, sf::Vector2f startPosition) :
@@ -8,10 +8,10 @@ Pendulum::Pendulum(float length, sf::Vector2f startPosition) :
     kulaKoncaWahadla(r_circle) 
 {
     ramieWahadla.setOrigin({p_width / 2.f, p_length});
-    ramieWahadla.setFillColor(pendulumColor);
+    ramieWahadla.setFillColor(KOLOR_WAHADLA);
     ramieWahadla.setPosition(startPosition);
 
-    kulaKoncaWahadla.setFillColor(pendulumColor);
+    kulaKoncaWahadla.setFillColor(KOLOR_KULI);
     kulaKoncaWahadla.setOrigin({r_circle, r_circle});
     kulaKoncaWahadla.setPosition({startPosition.x + length * std::sin(theta), startPosition.y - length * std::cos(theta)});
 }
@@ -27,12 +27,11 @@ void Pendulum::update(float dt, sf::Vector2f cartPivot, float cartAcceleration) 
 }
 
 void Pendulum::draw(sf::RenderTarget& target, sf::RenderStates states) const {
-    target.draw(kulaKoncaWahadla);
     target.draw(ramieWahadla);
+    target.draw(kulaKoncaWahadla);
 }
 
 void Pendulum::restart() {
-    a = 0.f;
     theta = 0;
     omega = 0.f;
     epsilon = 0.f;

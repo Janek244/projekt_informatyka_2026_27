@@ -1,9 +1,10 @@
 #include "Cart.h"
+#include "config.h"
 #include <iostream>
 
 Cart::Cart(sf::Vector2f startPosition, sf::Vector2f size)
     : shape(size), startPosition(startPosition) {
-        shape.setFillColor(sf::Color(60, 60, 60));
+        shape.setFillColor(KOLOR_WOZKA);
         shape.setOrigin({size.x / 2, size.y / 2});
         shape.setPosition(startPosition);
     }

@@ -8,7 +8,7 @@ class Collectible : public sf::Drawable {
         std::mt19937 gen{std::random_device{}()}; // utworzenie ziarna
         std::uniform_real_distribution<float> randX; // funkcja losujaca liczby typu float
     public:
-        Collectible(float radius, sf::Color color, float pendulumHeight, int WIDTH, int HEIGHT);
+        Collectible(float radius, float pendulumHeight, int WIDTH, int HEIGHT);
         bool collides(sf::Vector2f point, float pendulumCircleRadius);
         void respawn(float windowHeight, float pendulumLength);
 };
