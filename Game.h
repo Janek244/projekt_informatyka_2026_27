@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include "Cart.h"
 #include "Pendulum.hpp"
+#include "Collectible.hpp"
 
 class Game {
     private:
@@ -25,6 +26,7 @@ class Game {
 
         Cart cart;
         Pendulum pendulum;
+        Collectible collectibleCircle;
     public:
         Game();
         void run();
