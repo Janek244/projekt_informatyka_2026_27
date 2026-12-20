@@ -23,5 +23,6 @@ class Pendulum : public sf::Drawable {
         sf::Vector2f getCirclePosition() const { return kulaKoncaWahadla.getPosition(); }
         float getCircleRadius() const { return kulaKoncaWahadla.getRadius(); }
         float getPendulumLength() const { return p_length; }
+        float getTheta() const { return theta; }
         void restart();
 };

@@ -2,8 +2,7 @@
 #include "Hud.hpp"
 #include "config.h"
 
-Hud::Hud() :
-    font("arial.ttf"),
+Hud::Hud(sf::Font& font) :
     playTime(font, "Czas gry: 0s", 30),
     score(font, "Zdobyte punkty: 0", 30)
 {

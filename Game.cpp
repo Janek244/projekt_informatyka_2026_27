@@ -1,11 +1,17 @@
+#include <cmath>
+
 #include "Game.h"
 #include "config.h"
 
 Game::Game() :
+    mainFont("arial.ttf"),
     window(sf::VideoMode({SZEROKOSC, WYSOKOSC}), TITLE),
     cart({startPosition}, {100, 50}),
     pendulum(350.f, startPosition),
-    collectibleCircle(20.f, 350.f, SZEROKOSC, WYSOKOSC)
+    collectibleCircle(20.f, 350.f, SZEROKOSC, WYSOKOSC),
+    hud(mainFont),
+    menu(mainFont, SZEROKOSC, WYSOKOSC),
+    gameOver(mainFont, SZEROKOSC, WYSOKOSC)
 {
     window.setFramerateLimit(FPS);
 } 
@@ -15,7 +21,8 @@ void Game::run() {
         processEvents();
 
         float dt = clock.restart().asSeconds();
-        update(dt);
+
+        if (stan == GameState::Playing) { update(dt); }
 
         render();
     }
@@ -28,14 +35,55 @@ void Game::processEvents() {
         }
         else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
             // jaki klawisz: keyPressed->code;
-            if (keyPressed->code == sf::Keyboard::Key::R) {
-                restart();
-                score = 0;
-                playTime = 0;
-                hud.setScore(score);
-                hud.setPlayTime(playTime);
+            
+            if (stan == GameState::Menu) {
+                // Obsluga klawiszy dla menu
+                if (keyPressed->code == sf::Keyboard::Key::Up) {
+                    menu.moveUp();
+                } else if (keyPressed->code == sf::Keyboard::Key::Down) {
+                    menu.moveDown();
+                }
+                if (keyPressed->code == sf::Keyboard::Key::Enter) {
+                    if (menu.getSelected() == 0) {
+                        stan = GameState::Playing;
+                        restart();
+                    } else if (menu.getSelected() == 1) {
+                        stan = GameState::Scores;
+                    } else {
+                        window.close();
+                    }
+                }
+            } else if (stan == GameState::Playing) {
+                // Oblsuga klawiszy podczas gry
+                if (keyPressed->code == sf::Keyboard::Key::R) {
+                    restart();
+                } else if (keyPressed->code == sf::Keyboard::Key::Escape) {
+                    stan = GameState::Menu;
+                }
+            
+                
+            } else if (stan == GameState::Scores) {
+                if (keyPressed->code == sf::Keyboard::Key::Escape) {
+                    stan = GameState::Menu;
+                }
+            } else {
+                // Oblsuga klawiszy podczas przegranej
+                if (keyPressed->code == sf::Keyboard::Key::R) {
+                    restart();
+                } else if (keyPressed->code == sf::Keyboard::Key::Escape || keyPressed->code == sf::Keyboard::Key::N) {
+                    stan = GameState::Menu;
+                } else if (keyPressed->code == sf::Keyboard::Key::T) {
+                    // TODO Zapis wyniku gry
+
+
+                    stan = GameState::Menu;
+                } 
+    
             }
         }
+
+
+        
     }
 }
 
@@ -52,15 +100,31 @@ void Game::update(float dt) {
         score++;
         hud.setScore(score);
     }
+    
+    if (std::abs(pendulum.getTheta()) > 1.571f) {
+        gameOver.setStats(score, static_cast<int>(playTime));
+        stan = GameState::Gameover;
+    }
+        
 }
 
 void Game::render() {
     window.clear(KOLOR_TLA);
-
-    window.draw(cart);
-    window.draw(pendulum);
-    window.draw(collectibleCircle);
-    window.draw(hud);
+    
+    switch (stan) {
+        case GameState::Menu:
+            window.draw(menu);
+        
+        break;
+        case GameState::Playing:
+            drawScene();
+        
+        break;
+        case GameState::Gameover:
+            drawScene();
+            window.draw(gameOver);
+        break;
+    }
     
     window.display();
 }
@@ -69,4 +133,16 @@ void Game::restart() {
     cart.restart();
     pendulum.restart();
     collectibleCircle.respawn(WYSOKOSC, pendulum.getPendulumLength());
+    score = 0;
+    playTime = 0;
+    hud.setScore(score);
+    hud.setPlayTime(playTime);
+    stan = GameState::Playing;
+}
+
+void Game::drawScene() {
+    window.draw(cart);
+    window.draw(pendulum);
+    window.draw(collectibleCircle);
+    window.draw(hud);
 }
