@@ -1,4 +1,7 @@
 #include <cmath>
+#include <vector>
+#include <fstream>
+#include <iostream>
 
 #include "Game.h"
 #include "config.h"
@@ -14,6 +17,8 @@ Game::Game() :
     gameOver(mainFont, SZEROKOSC, WYSOKOSC)
 {
     window.setFramerateLimit(FPS);
+
+    readScore();    
 } 
 
 void Game::run() {
@@ -74,8 +79,7 @@ void Game::processEvents() {
                     stan = GameState::Menu;
                 } else if (keyPressed->code == sf::Keyboard::Key::T) {
                     // TODO Zapis wyniku gry
-
-
+                    saveScore();
                     stan = GameState::Menu;
                 } 
     
@@ -138,6 +142,7 @@ void Game::restart() {
     hud.setScore(score);
     hud.setPlayTime(playTime);
     stan = GameState::Playing;
+    savedScore = false;
 }
 
 void Game::drawScene() {
@@ -145,4 +150,27 @@ void Game::drawScene() {
     window.draw(pendulum);
     window.draw(collectibleCircle);
     window.draw(hud);
+}
+
+void Game::saveScore() {
+    if (!savedScore) {
+        lastScores.push_back({score, static_cast<int>(playTime)});
+
+        if (lastScores.size() > MAX_WYNIKOW) { lastScores.erase(lastScores.begin()); } 
+        std::ofstream file("wyniki.txt");
+        for (const auto& w : lastScores) {
+            file << w.points << " " << w.time << "\n";
+            std::cout << "Zapisano: " + std::to_string(w.points) + " " + std::to_string(w.time) + "\n";
+        }
+        savedScore = true;
+    }
+}
+
+void Game::readScore() {
+    std::ifstream file("wyniki.txt");
+    Score s;
+    while (file >> s.points >> s.time) {
+        lastScores.push_back(s);
+        std::cout << "Odczytano: " + std::to_string(s.points) + " " + std::to_string(s.time) + "\n";
+    }
 }

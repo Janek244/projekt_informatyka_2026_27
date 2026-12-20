@@ -1,11 +1,13 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <vector>
 #include "Cart.h"
 #include "Pendulum.hpp"
 #include "Collectible.hpp"
 #include "Hud.hpp"
 #include "MenuScreen.hpp"
 #include "GameOverScreen.hpp"
+#include "config.h"
 
 enum class GameState { Menu, Scores, Playing, Gameover };
 
@@ -13,6 +15,7 @@ class Game {
     private:
         int score = 0;
         float playTime = 0;
+        bool savedScore = false;
 
         void processEvents();
         void update(float dt);
@@ -35,6 +38,8 @@ class Game {
 
         GameState stan = GameState::Menu;
 
+        std::vector<Score> lastScores;
+
         Cart cart;
         Pendulum pendulum;
         Collectible collectibleCircle;
@@ -45,4 +50,6 @@ class Game {
         Game();
         void run();
         void drawScene();
+        void saveScore();
+        void readScore();
 };
