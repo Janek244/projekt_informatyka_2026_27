@@ -14,11 +14,13 @@ Game::Game() :
     collectibleCircle(20.f, 350.f, SZEROKOSC, WYSOKOSC),
     hud(mainFont),
     menu(mainFont, SZEROKOSC, WYSOKOSC),
-    gameOver(mainFont, SZEROKOSC, WYSOKOSC)
+    gameOver(mainFont, SZEROKOSC, WYSOKOSC),
+    screenScores(mainFont, SZEROKOSC, WYSOKOSC)
 {
     window.setFramerateLimit(FPS);
 
-    readScore();    
+    readScore();
+    screenScores.setScores(lastScores, SZEROKOSC);
 } 
 
 void Game::run() {
@@ -128,6 +130,9 @@ void Game::render() {
             drawScene();
             window.draw(gameOver);
         break;
+        case GameState::Scores:
+            window.draw(screenScores);
+        break;
     }
     
     window.display();
@@ -163,6 +168,7 @@ void Game::saveScore() {
             std::cout << "Zapisano: " + std::to_string(w.points) + " " + std::to_string(w.time) + "\n";
         }
         savedScore = true;
+        screenScores.setScores(lastScores, SZEROKOSC);
     }
 }
 

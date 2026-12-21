@@ -7,6 +7,7 @@
 #include "Hud.hpp"
 #include "MenuScreen.hpp"
 #include "GameOverScreen.hpp"
+#include "ScreenScores.hpp"
 #include "config.h"
 
 enum class GameState { Menu, Scores, Playing, Gameover };
@@ -46,6 +47,7 @@ class Game {
         Hud hud;
         MenuScreen menu;
         GameOverScreen gameOver;
+        ScreenScores screenScores;
     public:
         Game();
         void run();
