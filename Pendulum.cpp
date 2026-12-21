@@ -27,12 +27,16 @@ void Pendulum::update(float dt, sf::Vector2f cartPivot, float cartAcceleration) 
 }
 
 void Pendulum::draw(sf::RenderTarget& target, sf::RenderStates states) const {
-    target.draw(ramieWahadla);
-    target.draw(kulaKoncaWahadla);
+    target.draw(ramieWahadla, states);
+    target.draw(kulaKoncaWahadla, states);
 }
 
 void Pendulum::restart() {
     theta = 0;
     omega = 0.f;
     epsilon = 0.f;
+}
+
+bool Pendulum::hasFallen() const {
+    return std::abs(theta) > KAT_UPADKU;
 }

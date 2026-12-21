@@ -1,5 +1,6 @@
 #include <cmath>
 #include "Collectible.hpp"
+#include "Collision.hpp"
 #include "config.h"
 
 Collectible::Collectible(float radius, float pendulumLength, int WIDTH, int HEIGHT) :
@@ -19,11 +20,6 @@ void Collectible::respawn(float windowHeight, float pendulumLength) {
     circle.setPosition({randX(gen), windowHeight - 100.f - pendulumLength});
 }
 
-bool Collectible::collides(sf::Vector2f point, float pendulumCircleRadius) {
-    float dx = point.x - circle.getPosition().x;
-    float dy = point.y - circle.getPosition().y;
-    float d = std::sqrt(dx*dx + dy*dy);
-    if (d < circle.getRadius() + pendulumCircleRadius) {
-        return true;
-    } else { return false; }
+bool Collectible::collides(sf::Vector2f point, float pendulumCircleRadius) const {
+    return circleCollide(point, pendulumCircleRadius, circle.getPosition(), circle.getRadius());
 }

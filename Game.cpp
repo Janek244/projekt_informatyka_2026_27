@@ -19,8 +19,8 @@ Game::Game() :
 {
     window.setFramerateLimit(FPS);
 
-    readScore();
-    screenScores.setScores(lastScores, SZEROKOSC);
+    scoreManager.loadFromFile(PLIK_WYNIKOW);
+    screenScores.setScores(scoreManager.getScores(), SZEROKOSC);
 } 
 
 void Game::run() {
@@ -97,7 +97,11 @@ void Game::update(float dt) {
     playTime += dt;
     hud.setPlayTime(static_cast<int>(playTime));
 
-    cart.handleInput();
+    float kierunek = 0.f;
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) kierunek = -1.f;
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) kierunek = 1.f;
+    cart.setDirection(kierunek);
+
     cart.update(dt, SZEROKOSC);
     pendulum.update(dt, cart.getPivot(), cart.getAcceleration());
 
@@ -107,7 +111,7 @@ void Game::update(float dt) {
         hud.setScore(score);
     }
     
-    if (std::abs(pendulum.getTheta()) > 1.571f) {
+    if (pendulum.hasFallen()) {
         gameOver.setStats(score, static_cast<int>(playTime));
         stan = GameState::Gameover;
     }
@@ -159,24 +163,9 @@ void Game::drawScene() {
 
 void Game::saveScore() {
     if (!savedScore) {
-        lastScores.push_back({score, static_cast<int>(playTime)});
-
-        if (lastScores.size() > MAX_WYNIKOW) { lastScores.erase(lastScores.begin()); } 
-        std::ofstream file("wyniki.txt");
-        for (const auto& w : lastScores) {
-            file << w.points << " " << w.time << "\n";
-            std::cout << "Zapisano: " + std::to_string(w.points) + " " + std::to_string(w.time) + "\n";
-        }
+        scoreManager.add({score, static_cast<int>(playTime)});
+        scoreManager.saveToFile(PLIK_WYNIKOW);
         savedScore = true;
-        screenScores.setScores(lastScores, SZEROKOSC);
-    }
-}
-
-void Game::readScore() {
-    std::ifstream file("wyniki.txt");
-    Score s;
-    while (file >> s.points >> s.time) {
-        lastScores.push_back(s);
-        std::cout << "Odczytano: " + std::to_string(s.points) + " " + std::to_string(s.time) + "\n";
+        screenScores.setScores(scoreManager.getScores(), SZEROKOSC);
     }
 }

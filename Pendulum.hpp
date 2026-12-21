@@ -1,3 +1,4 @@
+#pragma once
 #include <SFML/Graphics.hpp>
 
 class Pendulum : public sf::Drawable {
@@ -10,6 +11,8 @@ class Pendulum : public sf::Drawable {
         float epsilon = 0.f; // przyspieszenie katowe
         float g = 400.f; // grawitacja
         float b = 0.7f; // wspolczynnik tlumienia
+        
+        static constexpr float KAT_UPADKU = 3.14159265f / 2.f; 
 
         sf::RectangleShape ramieWahadla;
         sf::CircleShape kulaKoncaWahadla;
@@ -19,7 +22,8 @@ class Pendulum : public sf::Drawable {
     public:
         Pendulum(float length, sf::Vector2f startPosition);
         void update(float dt, sf::Vector2f cartPivot, float cartAcceleration);
-        void setPosition();
+        bool hasFallen() const;
+        void setTheta(float kat) { theta = kat; }
         sf::Vector2f getCirclePosition() const { return kulaKoncaWahadla.getPosition(); }
         float getCircleRadius() const { return kulaKoncaWahadla.getRadius(); }
         float getPendulumLength() const { return p_length; }

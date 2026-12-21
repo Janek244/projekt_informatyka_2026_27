@@ -1,5 +1,6 @@
 #include <string>
 #include "GameOverScreen.hpp"
+#include "TimeFormat.hpp"
 
 GameOverScreen::GameOverScreen(sf::Font& font, float windowWidth, float windowHeight) :
     screen({windowWidth, windowHeight}),
@@ -30,14 +31,7 @@ void GameOverScreen::draw(sf::RenderTarget& target, sf::RenderStates states) con
 }
 
 void GameOverScreen::setStats(int points, int playTime) {
-    std::string statsText = "Zdobyte punkty: " + std::to_string(points);
-
-    if (playTime < 60) {
-        statsText += ", Czas gry: " + std::to_string(playTime) + "s";
-    } else {
-        statsText += ", Czas gry: " + std::to_string(playTime / 60) + "m " + std::to_string(playTime % 60) + "s";
-    }
-    stats.setString(statsText);
+    stats.setString("Zdobyte punkty: " + std::to_string(points) + ", Czas gry: " + formatTime(playTime));
     centerText(stats);
 }
 

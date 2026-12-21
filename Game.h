@@ -29,6 +29,7 @@ class Game {
         static constexpr unsigned int FPS = 60;
         static constexpr float DLUGOSC_WAHADLA = 350.f;
         static constexpr const char* TITLE = "Pendulum Game";
+        static constexpr const char* PLIK_WYNIKOW = "wyniki.txt";
 
         sf::Vector2f startPosition = {SZEROKOSC / 2.f, WYSOKOSC - 100.f};
         
@@ -39,7 +40,7 @@ class Game {
 
         GameState stan = GameState::Menu;
 
-        std::vector<Score> lastScores;
+        ScoreManager scoreManager;
 
         Cart cart;
         Pendulum pendulum;
@@ -48,10 +49,10 @@ class Game {
         MenuScreen menu;
         GameOverScreen gameOver;
         ScreenScores screenScores;
+        
+        void drawScene();
+        void saveScore();
     public:
         Game();
         void run();
-        void drawScene();
-        void saveScore();
-        void readScore();
 };

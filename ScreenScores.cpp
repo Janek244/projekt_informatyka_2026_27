@@ -1,6 +1,7 @@
 #include <string>
 #include "ScreenScores.hpp"
-
+#include "config.h"
+#include "TimeFormat.hpp"
 
 ScreenScores::ScreenScores(sf::Font& font, float windowWidth, float windowHeight) :
     title(font, "Ostatnie wyniki:", 50),
@@ -28,12 +29,12 @@ void ScreenScores::centerText(sf::Text& text, bool centerVertically) {
     text.setOrigin({b.position.x + b.size.x / 2.f, originY});
 }
 
-void ScreenScores::setScores(std::vector<Score>& lastScores, float windowWidth) {
+void ScreenScores::setScores(const std::vector<Score>& lastScores, float windowWidth) {
     if (!lastScores.empty()) {
         std::string s;
 
         for (int i = 0; i < lastScores.size(); i++) {
-            s += std::to_string(i + 1) + ".    " + std::to_string(lastScores[i].points) + " pkt, " + std::to_string(lastScores[i].time) + "s\n";
+            s += std::to_string(i + 1) + ".    " + std::to_string(lastScores[i].points) + " pkt, " + formatTime(lastScores[i].time) + "\n";
         }
         list.setString(s);
         list.setPosition({windowWidth / 2.f, 160.f});

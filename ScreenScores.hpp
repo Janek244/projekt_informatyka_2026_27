@@ -1,6 +1,7 @@
+#pragma once
 #include <SFML/Graphics.hpp>
 #include <vector>
-#include "config.h"
+#include "ScoreManager.hpp"
 
 class ScreenScores : public sf::Drawable {
     private:
@@ -9,6 +10,6 @@ class ScreenScores : public sf::Drawable {
         void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     public:
         ScreenScores(sf::Font& font, float windowWidth, float windowHeight);
-        void setScores(std::vector<Score>& lastScores, float windowWidth);
+        void setScores(const std::vector<Score>& lastScores, float windowWidth);
         void centerText(sf::Text& text, bool centerVertically = true);
 };

@@ -9,22 +9,9 @@ Cart::Cart(sf::Vector2f startPosition, sf::Vector2f size)
         shape.setPosition(startPosition);
     }
 
-void Cart::handleInput() {
-    float kierunek = 0.f;
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) {
-        kierunek = -1.f;
-    }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) {
-        kierunek = 1.f;
-    }
-
-    // klawisz w przeciwna strone niz ruch wozka -> mocniejsze hamowanie
-    if (kierunek * speed.x < 0.f) {
-        acceleration = kierunek * BRAKE_ACC;
-    }
-    else {
-        acceleration = kierunek * MAX_ACC;
-    }
+void Cart::setDirection(float kierunek) {
+    if (kierunek * speed.x < 0.f) acceleration = kierunek * BRAKE_ACC;
+    else acceleration = kierunek * MAX_ACC;
 }
 
 void Cart::update(float dt, float szerokoscOkna) {

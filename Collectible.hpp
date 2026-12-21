@@ -1,3 +1,4 @@
+#pragma once
 #include <SFML/Graphics.hpp>
 #include <random>
 
@@ -9,6 +10,6 @@ class Collectible : public sf::Drawable {
         std::uniform_real_distribution<float> randX; // funkcja losujaca liczby typu float
     public:
         Collectible(float radius, float pendulumHeight, int WIDTH, int HEIGHT);
-        bool collides(sf::Vector2f point, float pendulumCircleRadius);
+        bool collides(sf::Vector2f point, float pendulumCircleRadius) const;
         void respawn(float windowHeight, float pendulumLength);
 };

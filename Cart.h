@@ -17,7 +17,9 @@ class Cart : public sf::Drawable {
         void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     public:
         Cart(sf::Vector2f startPosition, sf::Vector2f size);
-        void handleInput();
+        void setDirection(float kierunek);
+        float getSpeed() const { return speed.x; }
+        sf::Vector2f getPosition() const { return shape.getPosition(); }
         void update(float dt, float szerokoscOkna);
         float getAcceleration() const { return acceleration; };
         sf::Vector2f getPivot() const { return pivot; }

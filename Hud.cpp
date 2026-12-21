@@ -1,6 +1,7 @@
 #include <string>
 #include "Hud.hpp"
 #include "config.h"
+#include "TimeFormat.hpp"
 
 Hud::Hud(sf::Font& font) :
     playTime(font, "Czas gry: 0s", 30),
@@ -25,11 +26,5 @@ void Hud::setScore(int gameScore) {
 }
 
 void Hud::setPlayTime(int seconds) {
-    std::string newPlaytime("Czas gry: ");
-    if (seconds < 60) {
-        newPlaytime = newPlaytime + std::to_string(seconds) + "s";
-    } else {
-        newPlaytime = newPlaytime + std::to_string(seconds / 60)  + "m " + std::to_string(seconds % 60) + "s";
-    }
-    playTime.setString(newPlaytime);
+    playTime.setString("Czas gry: " + formatTime(seconds));
 }
