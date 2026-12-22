@@ -1,6 +1,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include <vector>
+#include <memory>
 #include "Cart.h"
 #include "Pendulum.hpp"
 #include "Collectible.hpp"
@@ -30,6 +31,9 @@ class Game {
         static constexpr float DLUGOSC_WAHADLA = 350.f;
         static constexpr const char* TITLE = "Pendulum Game";
         static constexpr const char* PLIK_WYNIKOW = "wyniki.txt";
+        static constexpr unsigned int MAX_PUNKTOW = 3;
+        static constexpr float CZAS_POJAWIANIA = 2.f;
+
 
         sf::Vector2f startPosition = {SZEROKOSC / 2.f, WYSOKOSC - 100.f};
         
@@ -44,7 +48,10 @@ class Game {
 
         Cart cart;
         Pendulum pendulum;
-        Collectible collectibleCircle;
+
+        std::vector<std::unique_ptr<Collectible>> collectibles;
+        float spawnTimer = 0.f;
+
         Hud hud;
         MenuScreen menu;
         GameOverScreen gameOver;
@@ -52,6 +59,7 @@ class Game {
         
         void drawScene();
         void saveScore();
+        void spawnCollectible();
     public:
         Game();
         void run();

@@ -11,5 +11,4 @@ class Collectible : public sf::Drawable {
     public:
         Collectible(float radius, float pendulumHeight, int WIDTH, int HEIGHT);
         bool collides(sf::Vector2f point, float pendulumCircleRadius) const;
-        void respawn(float windowHeight, float pendulumLength);
 };

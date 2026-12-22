@@ -16,10 +16,6 @@ void Collectible::draw(sf::RenderTarget& target, sf::RenderStates states) const 
     target.draw(circle, states);
 }
 
-void Collectible::respawn(float windowHeight, float pendulumLength) {
-    circle.setPosition({randX(gen), windowHeight - 100.f - pendulumLength});
-}
-
 bool Collectible::collides(sf::Vector2f point, float pendulumCircleRadius) const {
     return circleCollide(point, pendulumCircleRadius, circle.getPosition(), circle.getRadius());
 }

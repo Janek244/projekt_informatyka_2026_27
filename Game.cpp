@@ -11,7 +11,6 @@ Game::Game() :
     window(sf::VideoMode({SZEROKOSC, WYSOKOSC}), TITLE),
     cart({startPosition}, {100, 50}),
     pendulum(350.f, startPosition),
-    collectibleCircle(20.f, 350.f, SZEROKOSC, WYSOKOSC),
     hud(mainFont),
     menu(mainFont, SZEROKOSC, WYSOKOSC),
     gameOver(mainFont, SZEROKOSC, WYSOKOSC),
@@ -105,10 +104,19 @@ void Game::update(float dt) {
     cart.update(dt, SZEROKOSC);
     pendulum.update(dt, cart.getPivot(), cart.getAcceleration());
 
-    if (collectibleCircle.collides(pendulum.getCirclePosition(), pendulum.getCircleRadius())) {
-        collectibleCircle.respawn(WYSOKOSC, pendulum.getPendulumLength());
-        score++;
-        hud.setScore(score);
+    spawnTimer += dt;
+    if (spawnTimer >= CZAS_POJAWIANIA && collectibles.size() < MAX_PUNKTOW) {
+        spawnCollectible();
+        spawnTimer = 0.f;
+    }
+
+    for (int i = 0; i < collectibles.size(); i++) {
+        if (collectibles[i]->collides(pendulum.getCirclePosition(), pendulum.getCircleRadius())) {
+            collectibles.erase(collectibles.begin() + i);
+            score++;
+            hud.setScore(score);
+            break;
+        }
     }
     
     if (pendulum.hasFallen()) {
@@ -145,7 +153,9 @@ void Game::render() {
 void Game::restart() {
     cart.restart();
     pendulum.restart();
-    collectibleCircle.respawn(WYSOKOSC, pendulum.getPendulumLength());
+    collectibles.clear();
+    spawnCollectible();
+    spawnTimer = 0.f;    
     score = 0;
     playTime = 0;
     hud.setScore(score);
@@ -157,7 +167,11 @@ void Game::restart() {
 void Game::drawScene() {
     window.draw(cart);
     window.draw(pendulum);
-    window.draw(collectibleCircle);
+
+    for (const auto& punkt : collectibles) {
+        window.draw(*punkt);
+    }
+
     window.draw(hud);
 }
 
@@ -168,4 +182,8 @@ void Game::saveScore() {
         savedScore = true;
         screenScores.setScores(scoreManager.getScores(), SZEROKOSC);
     }
+}
+
+void Game::spawnCollectible() {
+    collectibles.push_back(std::make_unique<Collectible>(20.f, DLUGOSC_WAHADLA, SZEROKOSC, WYSOKOSC));
 }
